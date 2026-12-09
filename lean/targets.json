@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-231431-994B-MansanarezPolySwanCumulantCoefficientNonvanishing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be a symmetric real random variable whose law is determined by its moments. For the recursively defined polynomials $R$ and the coefficient polynomial $a_{2m}$ of $T_{2m}$ in $R_{2m+1}$ from Lemma 3.4, must every integer $m \\ge 3$ satisfy $a_{2m}(K_2(X), \\ldots, K_{2m-1}(X)) \\ne 0$?\n\nEquivalently, does every symmetric moment-determinate random variable satisfy condition $(\\star)$ in Theorem 2.12?",
+          "title": "Mansanarez–Poly–Swan universal cumulant-coefficient nonvanishing question",
+          "value": "The universal nonvanishing condition fails for an actual symmetric moment-determinate law at $m=5$."
+        },
+        "zh": {
+          "statement": "设 $X$ 为一个关于原点对称、且由其各阶矩确定分布的实随机变量。令 $R$ 按论文引理 3.4 的递推定义，并令 $a_{2m}$ 为 $R_{2m+1}$ 中 $T_{2m}$ 的系数多项式。是否对每个整数 $m \\ge 3$ 都有 $a_{2m}(K_2(X), \\ldots, K_{2m-1}(X)) \\ne 0$？\n\n等价地，每个对称且矩确定的随机变量是否都满足定理 2.12 中的条件 $(\\star)$？",
+          "title": "Mansanarez–Poly–Swan 累积量系数全称非零问题",
+          "value": "一个实际的对称矩确定分布在 $m=5$ 处发生系数消去，因此全称非零条件失败。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Mansanarez",
+          "Guillaume Poly",
+          "Yvik Swan"
+        ],
+        "locator": "Remark 3.31, PDF p. 24, with condition $(\\star)$ defined in Theorem 2.12, PDF p. 8.",
+        "path": "README.md",
+        "prior_credit": "The paper poses the assertion as an open algebraic sufficient condition. The fixed TrureTuring declaration at b253d330cf4d798996da941c53ba792e34f46e40 proves its literal negation using a symmetric three-point moment-determinate law and cancellation at $m=5$.",
+        "revision": "128436e58826ec682ac94b0b8a19b04003d9e87a",
+        "sha256": "04baba3e8e2116d336e5b9147fefae10c627d4df81ce8ac30affcf6ff1a4dfc3"
+      },
+      "state": "preparing",
+      "target_digest": "ea7665534929ee515fd9364f4e8938536d48d284578b2bc1293f84081c08fd1b"
+    }
+  }
 }
