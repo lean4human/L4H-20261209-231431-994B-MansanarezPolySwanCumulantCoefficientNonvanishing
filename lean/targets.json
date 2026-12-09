@@ -33,8 +33,8 @@
         "locator": "Remark 3.31, PDF p. 24, with condition $(\\star)$ defined in Theorem 2.12, PDF p. 8.",
         "path": "README.md",
         "prior_credit": "The paper poses the assertion as an open algebraic sufficient condition. The fixed TrureTuring declaration at b253d330cf4d798996da941c53ba792e34f46e40 proves its literal negation using a symmetric three-point moment-determinate law and cancellation at $m=5$.",
-        "revision": "128436e58826ec682ac94b0b8a19b04003d9e87a",
-        "sha256": "04baba3e8e2116d336e5b9147fefae10c627d4df81ce8ac30affcf6ff1a4dfc3"
+        "revision": "9868c72fec0c72194b8f8484565caf19c5fcb64c",
+        "sha256": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c"
       },
       "state": "preparing",
       "target_digest": "ea7665534929ee515fd9364f4e8938536d48d284578b2bc1293f84081c08fd1b"
