@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "设 $X$ 为一个关于原点对称、且由其各阶矩确定分布的实随机变量。",
+      "id": "symmetric-real-probability-law",
+      "lean_fragment": "  ∀ (R : ℕ → MvPolynomial ℕ ℝ), MPSCumulantNonvanishing.IsSourceSequence R →\n    ∀ (μ : Measure ℝ), IsProbabilityMeasure μ → MPSCumulantNonvanishing.SMD μ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has moments of every order.",
+      "id": "all-moments",
+      "lean_fragment": "def MPSCumulantNonvanishing.AllMoments (μ : Measure ℝ) : Prop :=\n  ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose law is determined by its moments.",
+      "id": "moment-determinacy",
+      "lean_fragment": "def MPSCumulantNonvanishing.SMD (μ : Measure ℝ) : Prop :=\n  Measure.map (fun x : ℝ => -x) μ = μ ∧\n  MPSCumulantNonvanishing.AllMoments μ ∧\n  ∀ (ν : Measure ℝ), IsProbabilityMeasure ν → MPSCumulantNonvanishing.AllMoments ν →\n    (∀ n : ℕ, 1 ≤ n → moment id n μ = moment id n ν) → μ = ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$K_n(X)$ is the characteristic-function cumulant of order $n$.",
+      "id": "characteristic-cumulants",
+      "lean_fragment": "noncomputable def MPSCumulantNonvanishing.cumulant (μ : Measure ℝ) (n : ℕ) : ℝ :=\n  (((-Complex.I) ^ n) *\n    iteratedDeriv n (fun t : ℝ => Complex.log (charFun μ t)) 0).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$K_n(X)$ 是论文定义的第 $n$ 阶特征函数累积量。",
+      "id": "characteristic-cumulant-order-zh",
+      "lean_fragment": "noncomputable def MPSCumulantNonvanishing.cumulant (μ : Measure ℝ) (n : ℕ) : ℝ :=\n  (((-Complex.I) ^ n) *\n    iteratedDeriv n (fun t : ℝ => Complex.log (charFun μ t)) 0).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_{2m}$ 由论文递推 $R_{n+1}=A_n+L(R_n)+H(R_n)$ 及初值 $R_2=0$、$R_3=-2T_2^3$ 确定。",
+      "id": "recurrence",
+      "lean_fragment": "/-- D_j shifts one factor T_i to T_(i+j), extended linearly. -/\nnoncomputable def MPSCumulantNonvanishing.shiftDerivative (j : ℕ) (P : MvPolynomial ℕ ℝ) :\n    MvPolynomial ℕ ℝ :=\n  ∑ i ∈ P.vars, MvPolynomial.X (i + j) * MvPolynomial.pderiv i P\n\n/-- Definition 3.8: L = (D_1^2 - D_2)/2. -/\nnoncomputable def MPSCumulantNonvanishing.sourceL (P : MvPolynomial ℕ ℝ) : MvPolynomial ℕ ℝ :=\n  MvPolynomial.C (1 / 2 : ℝ) *\n    (MPSCumulantNonvanishing.shiftDerivative 1 (MPSCumulantNonvanishing.shiftDerivative 1 P) -\n      MPSCumulantNonvanishing.shiftDerivative 2 P)\n\n/-- Definition 3.8, expanded formula for H on monomials, extended linearly. -/\nnoncomputable def MPSCumulantNonvanishing.sourceH (P : MvPolynomial ℕ ℝ) : MvPolynomial ℕ ℝ :=\n  ∑ i ∈ P.vars,\n    (MvPolynomial.C (-1 / 2 : ℝ) *\n      ∑ l ∈ Finset.Ico 1 i,\n        MvPolynomial.C (Nat.choose i l : ℝ) *\n          MvPolynomial.X (1 + l) * MvPolynomial.X (1 + i - l)) *\n      MvPolynomial.pderiv i P\n\n/-- Lemma 3.4: A_n = -sum_(k=1)^(n-1) binom(n,k) T_(1+k) T_(1+n-k) T_n. -/\nnoncomputable def MPSCumulantNonvanishing.sourceA (n : ℕ) : MvPolynomial ℕ ℝ :=\n  -(∑ k ∈ Finset.Ico 1 n,\n    MvPolynomial.C (Nat.choose n k : ℝ) *\n      MvPolynomial.X (1 + k) * MvPolynomial.X (1 + n - k) * MvPolynomial.X n)\n\n/-- R_2 and R_3 are displayed in §1.2. Subsequent R_n obey Lemma 3.4. -/\ndef MPSCumulantNonvanishing.IsSourceSequence (R : ℕ → MvPolynomial ℕ ℝ) : Prop :=\n  R 2 = 0 ∧\n  R 3 = -MvPolynomial.C (2 : ℝ) * MvPolynomial.X 2 ^ 3 ∧\n  ∀ n : ℕ, 3 ≤ n →\n    R (n + 1) = MPSCumulantNonvanishing.sourceA n + MPSCumulantNonvanishing.sourceL (R n) +\n      MPSCumulantNonvanishing.sourceH (R n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the coefficient polynomial $a_{2m}$ of $T_{2m}$ in $R_{2m+1}$",
+      "id": "coefficient-extraction",
+      "lean_fragment": "noncomputable def MPSCumulantNonvanishing.linearCoefficient (n : ℕ) (P : MvPolynomial ℕ ℝ) :\n    MvPolynomial ℕ ℝ :=\n  ∑ d ∈ P.support,\n    let c := P.coeff d\n    if d n = 1 then MvPolynomial.monomial (d.erase n) c else 0\n\n/-- The source's a_n: the coefficient of T_n in R_(n+1). -/\nnoncomputable def MPSCumulantNonvanishing.coefficientForm (R : ℕ → MvPolynomial ℕ ℝ) (n : ℕ) :\n    MvPolynomial ℕ ℝ :=\n  MPSCumulantNonvanishing.linearCoefficient n (R (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the recursively defined polynomials $R$",
+      "id": "source-sequence-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ R : ℕ → MvPolynomial ℕ ℝ, MPSCumulantNonvanishing.IsSourceSequence R) ∧\n  ∀ (R : ℕ → MvPolynomial ℕ ℝ), MPSCumulantNonvanishing.IsSourceSequence R →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $X$ 为一个关于原点对称、且由其各阶矩确定分布的实随机变量。令 $R$ 按论文引理 3.4 的递推定义，并令 $a_{2m}$ 为 $R_{2m+1}$ 中 $T_{2m}$ 的系数多项式。是否对每个整数 $m \\ge 3$ 都有 $a_{2m}(K_2(X), \\ldots, K_{2m-1}(X)) \\ne 0$？\n\n等价地，每个对称且矩确定的随机变量是否都满足定理 2.12 中的条件 $(\\star)$？",
+      "id": "universal-nonvanishing",
+      "lean_fragment": "  ∀ (R : ℕ → MvPolynomial ℕ ℝ), MPSCumulantNonvanishing.IsSourceSequence R →\n    ∀ (μ : Measure ℝ), IsProbabilityMeasure μ → MPSCumulantNonvanishing.SMD μ →\n      ∀ m : ℕ, 3 ≤ m →\n        MvPolynomial.eval (MPSCumulantNonvanishing.cumulant μ)\n          (MPSCumulantNonvanishing.coefficientForm R (2 * m)) ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9868c72fec0c72194b8f8484565caf19c5fcb64c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the paper’s universal question by extracting a linear coefficient from the recurrence and evaluating it at the law’s characteristic-function cumulants. The pinned disproof supplies a symmetric moment-determinate three-point law with a₁₀ = 0 at m = 5.",
+      "credit": "Paul Mansanarez, Guillaume Poly and Yvik Swan pose the question in Remark 3.31 of arXiv:2311.04831v2. The fixed TrureTuring declaration result provides the formal refutation at commit b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Theorem 2.12 uses condition (⋆) to identify an SMD law from its MMSE curve among symmetric laws with all moments. Remark 3.31 asks whether each symmetric moment-determinate real law meets that algebraic hypothesis.",
+      "statement": "Let $X$ be a symmetric real random variable whose law is determined by its moments. For the recursively defined polynomials $R$ and the coefficient polynomial $a_{2m}$ of $T_{2m}$ in $R_{2m+1}$ from Lemma 3.4, must every integer $m \\ge 3$ satisfy $a_{2m}(K_2(X), \\ldots, K_{2m-1}(X)) \\ne 0$?\n\nEquivalently, does every symmetric moment-determinate random variable satisfy condition $(\\star)$ in Theorem 2.12?",
+      "title": "Mansanarez–Poly–Swan universal cumulant-coefficient nonvanishing question"
+    },
+    "zh": {
+      "contribution": "Lean 目标按论文递推提取一次项系数，并代入同一分布的特征函数累积量。固定的 TrureTuring 否证给出一个对称且矩确定的三点分布，在 m = 5 时满足 a₁₀ = 0。",
+      "credit": "Paul Mansanarez、Guillaume Poly 和 Yvik Swan 在 arXiv:2311.04831v2 的注 3.31 提出本题。形式化否证归功于 TrureTuring 提交 b253d330cf4d798996da941c53ba792e34f46e40 的声明 result。",
+      "motivation": "定理 2.12 用条件（⋆）在具有各阶矩的对称分布中由 MMSE 曲线识别对称且矩确定的分布。注 3.31 询问每个对称且矩确定的实值分布是否都满足这个代数条件。",
+      "statement": "设 $X$ 为一个关于原点对称、且由其各阶矩确定分布的实随机变量。令 $R$ 按论文引理 3.4 的递推定义，并令 $a_{2m}$ 为 $R_{2m+1}$ 中 $T_{2m}$ 的系数多项式。是否对每个整数 $m \\ge 3$ 都有 $a_{2m}(K_2(X), \\ldots, K_{2m-1}(X)) \\ne 0$？\n\n等价地，每个对称且矩确定的随机变量是否都满足定理 2.12 中的条件 $(\\star)$？",
+      "title": "Mansanarez–Poly–Swan 累积量系数全称非零问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-231431-994B-MansanarezPolySwanCumulantCoefficientNonvanishing",
+  "review_scope": {
+    "boundary_cases": "Probability normalization fixes the zeroth moment. The first queried index is m = 3 and uses a₆ from R₇. Symmetric finite-support and degenerate laws fall within the hypotheses when moment-determinate.",
+    "correspondence": {
+      "conclusion": "For each integer m ≥ 3, evaluate the coefficient of the first power of T_(2m) in R_(2m+1) at the lower-order cumulants of that law and require a nonzero real value.",
+      "correspondence": "Every admissible random variable induces a guarded law and every guarded law is realized by the identity on the real line. The seeds and recurrence yield an actual sequence and determine all relevant indices. Extraction and evaluation encode the coefficient and its cumulant substitution.",
+      "definitions": "Definitions 2.1 and 2.3 specify SMD and characteristic-function cumulants. Section 1.2, Theorem 1.2 (5), Proposition 3.3, Lemma 3.4 (21) and Definitions 3.7–3.8 fix the seeds, linear coefficient, recurrence and its operators.",
+      "hypotheses": "The law is a real probability measure invariant under reflection, with finite absolute moments of every order and uniqueness among real probability laws with the same moments.",
+      "reviewer": "site-review--NpvbVFLbJDY28hf5lDeEKz75sjIP6mMSBr5U0Uyb5Q",
+      "scope": "The question concerns universality of the algebraic hypothesis (⋆). The conditional identification theorem motivates it. The cited TrureTuring declaration refutes the universal assertion by a symmetric three-point law.",
+      "source_statement": "Remark 3.31 on PDF p. 24 asks whether every symmetric, moment-determinate real random variable satisfies Theorem 2.12 condition (⋆) on PDF p. 8."
+    },
+    "dependencies": "The target imports Mathlib for real measures, moments, characteristic functions and derivatives, and multivariate polynomials. The candidate Solution.lean imports the cited TrureTuring module at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "The domain consists of real probability laws, natural moment and cumulant orders, and real polynomials in naturally indexed variables. Integers m ≥ 3 are represented by naturals.",
+    "nonvacuity": "Recursion from R₂ and R₃ supplies a source sequence, whose existence is explicit in the target. The point mass at zero is SMD because a competing probability law with second moment zero concentrates at zero.",
+    "preparer": "site-publication-9868c72fec0c72194b8f8484565caf19c5fcb64c",
+    "reviewer": "site-review--NpvbVFLbJDY28hf5lDeEKz75sjIP6mMSBr5U0Uyb5Q",
+    "source_sha256": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c",
+    "target_digest": "ea7665534929ee515fd9364f4e8938536d48d284578b2bc1293f84081c08fd1b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Mansanarez",
+      "Guillaume Poly",
+      "Yvik Swan"
+    ],
+    "locator": "Remark 3.31, PDF p. 24, with condition $(\\star)$ defined in Theorem 2.12, PDF p. 8.",
+    "path": "README.md",
+    "prior_credit": "The paper poses the assertion as an open algebraic sufficient condition. The fixed TrureTuring declaration at b253d330cf4d798996da941c53ba792e34f46e40 proves its literal negation using a symmetric three-point moment-determinate law and cancellation at $m=5$.",
+    "revision": "9868c72fec0c72194b8f8484565caf19c5fcb64c",
+    "sha256": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c"
+  },
+  "source_digest": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c",
+  "sources": {
+    "README.md": {
+      "sha256": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory\nopen scoped BigOperators\n\n/-- All absolute moments exist; integrability makes each source expectation genuine. -/\ndef MPSCumulantNonvanishing.AllMoments (μ : Measure ℝ) : Prop :=\n  ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ\n\n/-- Definition 2.1, expressed for the law of the random variable on the real line. -/\ndef MPSCumulantNonvanishing.SMD (μ : Measure ℝ) : Prop :=\n  Measure.map (fun x : ℝ => -x) μ = μ ∧\n  MPSCumulantNonvanishing.AllMoments μ ∧\n  ∀ (ν : Measure ℝ), IsProbabilityMeasure ν → MPSCumulantNonvanishing.AllMoments ν →\n    (∀ n : ℕ, 1 ≤ n → moment id n μ = moment id n ν) → μ = ν\n\n/-- Definition 2.3: K_n = (-i)^n (log φ)^(n)(0).\nFor a probability law φ(0)=1; the principal complex logarithm agrees with the\nlocal logarithm at 1. The real part selects the real cumulant. -/\nnoncomputable def MPSCumulantNonvanishing.cumulant (μ : Measure ℝ) (n : ℕ) : ℝ :=\n  (((-Complex.I) ^ n) *\n    iteratedDeriv n (fun t : ℝ => Complex.log (charFun μ t)) 0).re\n\n/-- D_j shifts one factor T_i to T_(i+j), extended linearly. -/\nnoncomputable def MPSCumulantNonvanishing.shiftDerivative (j : ℕ) (P : MvPolynomial ℕ ℝ) :\n    MvPolynomial ℕ ℝ :=\n  ∑ i ∈ P.vars, MvPolynomial.X (i + j) * MvPolynomial.pderiv i P\n\n/-- Definition 3.8: L = (D_1^2 - D_2)/2. -/\nnoncomputable def MPSCumulantNonvanishing.sourceL (P : MvPolynomial ℕ ℝ) : MvPolynomial ℕ ℝ :=\n  MvPolynomial.C (1 / 2 : ℝ) *\n    (MPSCumulantNonvanishing.shiftDerivative 1 (MPSCumulantNonvanishing.shiftDerivative 1 P) -\n      MPSCumulantNonvanishing.shiftDerivative 2 P)\n\n/-- Definition 3.8, expanded formula for H on monomials, extended linearly. -/\nnoncomputable def MPSCumulantNonvanishing.sourceH (P : MvPolynomial ℕ ℝ) : MvPolynomial ℕ ℝ :=\n  ∑ i ∈ P.vars,\n    (MvPolynomial.C (-1 / 2 : ℝ) *\n      ∑ l ∈ Finset.Ico 1 i,\n        MvPolynomial.C (Nat.choose i l : ℝ) *\n          MvPolynomial.X (1 + l) * MvPolynomial.X (1 + i - l)) *\n      MvPolynomial.pderiv i P\n\n/-- Lemma 3.4: A_n = -sum_(k=1)^(n-1) binom(n,k) T_(1+k) T_(1+n-k) T_n. -/\nnoncomputable def MPSCumulantNonvanishing.sourceA (n : ℕ) : MvPolynomial ℕ ℝ :=\n  -(∑ k ∈ Finset.Ico 1 n,\n    MvPolynomial.C (Nat.choose n k : ℝ) *\n      MvPolynomial.X (1 + k) * MvPolynomial.X (1 + n - k) * MvPolynomial.X n)\n\n/-- R_2 and R_3 are displayed in §1.2. Subsequent R_n obey Lemma 3.4. -/\ndef MPSCumulantNonvanishing.IsSourceSequence (R : ℕ → MvPolynomial ℕ ℝ) : Prop :=\n  R 2 = 0 ∧\n  R 3 = -MvPolynomial.C (2 : ℝ) * MvPolynomial.X 2 ^ 3 ∧\n  ∀ n : ℕ, 3 ≤ n →\n    R (n + 1) = MPSCumulantNonvanishing.sourceA n + MPSCumulantNonvanishing.sourceL (R n) +\n      MPSCumulantNonvanishing.sourceH (R n)\n\n/-- The coefficient of T_n^1, leaving the other indeterminates unchanged. -/\nnoncomputable def MPSCumulantNonvanishing.linearCoefficient (n : ℕ) (P : MvPolynomial ℕ ℝ) :\n    MvPolynomial ℕ ℝ :=\n  ∑ d ∈ P.support,\n    let c := P.coeff d\n    if d n = 1 then MvPolynomial.monomial (d.erase n) c else 0\n\n/-- The source's a_n: the coefficient of T_n in R_(n+1). -/\nnoncomputable def MPSCumulantNonvanishing.coefficientForm (R : ℕ → MvPolynomial ℕ ℝ) (n : ℕ) :\n    MvPolynomial ℕ ℝ :=\n  MPSCumulantNonvanishing.linearCoefficient n (R (n + 1))\n\n/-- Remark 3.31 with condition (star) of Theorem 2.12.\nThe existential conjunct prevents vacuous quantification over source sequences.\nThe law formulation includes every real random variable in the stated domain. -/\ndef wishpool_target_prop : Prop :=\n  (∃ R : ℕ → MvPolynomial ℕ ℝ, MPSCumulantNonvanishing.IsSourceSequence R) ∧\n  ∀ (R : ℕ → MvPolynomial ℕ ℝ), MPSCumulantNonvanishing.IsSourceSequence R →\n    ∀ (μ : Measure ℝ), IsProbabilityMeasure μ → MPSCumulantNonvanishing.SMD μ →\n      ∀ m : ℕ, 3 ≤ m →\n        MvPolynomial.eval (MPSCumulantNonvanishing.cumulant μ)\n          (MPSCumulantNonvanishing.coefficientForm R (2 * m)) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "ea7665534929ee515fd9364f4e8938536d48d284578b2bc1293f84081c08fd1b"
+  },
+  "target_id": "proposition"
+}
