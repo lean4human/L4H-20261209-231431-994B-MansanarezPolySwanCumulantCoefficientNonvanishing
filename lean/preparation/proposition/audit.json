@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guarded class includes discrete and degenerate laws as long as they have the stated properties.",
+      "clause": "symmetric-real-probability-law",
+      "conclusion": "The assertion depends on the law. The identity random variable on the real line equipped with μ realizes each law in the quantifier.",
+      "definitions": "Symmetry about the origin means that the law equals its pushforward by real negation, as in SMD at Target.lean line 12.",
+      "dependencies": "The formulation uses Mathlib real measures, probability measures and pushforward along the measurable negation map.",
+      "hypotheses": "IsProbabilityMeasure supplies total mass one and SMD supplies reflection invariance, all moments and moment determinacy.",
+      "nonvacuity": "The point mass at zero is admissible since a competing law with zero second moment is concentrated at zero.",
+      "quantifiers": "For every admissible source sequence, the variable μ ranges over all real probability measures satisfying SMD.",
+      "scope_and_credit": "The symmetry and real domain follow Definition 2.1 and Remark 3.31 of Mansanarez, Poly and Swan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is integrable because the integrand is one and the law is a probability measure.",
+      "clause": "all-moments",
+      "conclusion": "Every expectation entering the comparison is finite, and the characteristic function has derivatives of every finite order.",
+      "definitions": "Integrable of x ↦ x^n gives finiteness of the absolute power integral.",
+      "dependencies": "Mathlib Integrable and real natural powers express the moment assumption for a law.",
+      "hypotheses": "The manuscript explicitly requires existence of all moments. Target.lean line 13 includes AllMoments in SMD.",
+      "nonvacuity": "The finite support of the cited counterexample gives every absolute moment.",
+      "quantifiers": "AllMoments requires integrability of every natural power for μ and the determinacy guard requires it for each competitor ν.",
+      "scope_and_credit": "Definition 2.1 on PDF p. 5 requires all moments, and Definition 2.3 on p. 6 uses this hypothesis for cumulants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zeroth moments equal one, so using positive orders gives the same test as comparing all orders.",
+      "clause": "moment-determinacy",
+      "conclusion": "Equality of all positive-order moments implies μ = ν, which is equality in law of the real random variables.",
+      "definitions": "The moment of the identity function on the real line is the moment of the corresponding law.",
+      "dependencies": "The determinacy predicate uses Mathlib moment and the integrability of powers under both laws.",
+      "hypotheses": "The candidate and competitor are probability laws with all moments. The determinacy test ranges over competitors regardless of their symmetry.",
+      "nonvacuity": "For a point mass at zero, the second moment alone forces any competing law to be supported at zero.",
+      "quantifiers": "For each guarded μ, every probability law ν with all moments and equal positive-order moments is subject to the equality conclusion.",
+      "scope_and_credit": "The quantified comparison follows Definition 2.1 and the formulation for measures in Remark 2.2 on PDF p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The question uses orders 2 through 2m−1 for m ≥ 3. The total Lean evaluator agrees at every one of those positive orders.",
+      "clause": "characteristic-cumulants",
+      "conclusion": "Conjugation of the logarithm under t ↦ −t gives a real result after multiplication by (−i)^n. Thus the Lean evaluator gives the source cumulant.",
+      "definitions": "The nth derivative at zero of the local logarithm of the characteristic function is multiplied by (−i)^n. The resulting real value is selected by re.",
+      "dependencies": "The expression uses Mathlib charFun, iteratedDeriv, Complex.log, Complex.I and Complex.re.",
+      "hypotheses": "All moments give smoothness. The characteristic function equals one at zero, where the principal logarithm agrees with the local branch of value zero.",
+      "nonvacuity": "The definition applies to the three-point witness. Its reflection symmetry gives vanishing odd cumulants.",
+      "quantifiers": "For each positive order used by the source, cumulant μ n is evaluated on the same real probability law μ.",
+      "scope_and_credit": "Definition 2.3 on PDF p. 6 fixes the characteristic-function convention and Corollary 2.5 records the odd-order vanishing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All cumulant orders in the nonvanishing test are positive and lie between 2 and 2m−1.",
+      "clause": "characteristic-cumulant-order-zh",
+      "conclusion": "The wording 第 $n$ 阶 identifies the same characteristic-function cumulant and the same order as the English assumptions.",
+      "definitions": "The order n determines both the derivative order of the logarithm and the exponent on −i in the Lean expression.",
+      "dependencies": "Target.lean lines 20–22 use the natural parameter n in iteratedDeriv and the complex factor.",
+      "hypotheses": "The laws in the Chinese assumptions have moments of every order, as required in Definition 2.3.",
+      "nonvacuity": "The explicit order applies to the actual finite-support law used at m = 5 and to every other admissible law.",
+      "quantifiers": "The corrected Chinese excerpt explicitly binds the order n in K_n(X), with the source convention of positive integer orders.",
+      "scope_and_credit": "The frozen Chinese assumption at README.md line 35 gives the order stated in Definition 2.3 on PDF p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ranges Ico 1 n and Ico 1 i give splits 1 through n−1 and 1 through i−1. The first recurrence step forms R₄.",
+      "clause": "recurrence",
+      "conclusion": "Lean adds the source terms A_n, L(R_n) and H(R_n) with the signs and indices from equation (21).",
+      "definitions": "The partial derivatives count factor occurrences in D_j and H. The expansion uses L = (D₁² − D₂)/2 and the negative binomial sums for H and A_n.",
+      "dependencies": "The implementation uses variable support, polynomial partial derivatives, finite sums and binomial coefficients.",
+      "hypotheses": "The seeds are zero and minus twice the cube of T₂. The recurrence acts on real polynomials in naturally indexed variables.",
+      "nonvacuity": "All operations are finite polynomial operations, so the seeds extend by recursion to the required indices.",
+      "quantifiers": "The seeds give R₂ and R₃. For every index n ≥ 3, the recurrence determines R_(n+1) from R_n.",
+      "scope_and_credit": "The seeds occur in §1.2, PDF p. 3. Lemma 3.4 on p. 14 and Definitions 3.7–3.8 on p. 15 give the recurrence and operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 3 the recurrence gives a₆. The differing printed and recurrence mixed terms each contain T₃ and vanish on the stated symmetric laws.",
+      "clause": "coefficient-extraction",
+      "conclusion": "The sum of the selected monomials is the polynomial a_(2m) in the coefficient of the first power of T_(2m).",
+      "definitions": "The extractor selects monomials with exponent one in the chosen variable and erases that exponent while keeping the coefficient and other exponents.",
+      "dependencies": "Mathlib support, coeff, Finsupp.erase and monomial implement coefficient extraction.",
+      "hypotheses": "IsSourceSequence gives the recurrence polynomial. The source decomposition places its linear coefficient in the variables T₂ through T_(2m−1).",
+      "nonvacuity": "Finite monomial support makes the coefficient defined for every source polynomial, including a coefficient that vanishes.",
+      "quantifiers": "For each m ≥ 3, coefficientForm uses the variable index 2m and takes the source polynomial at index 2m+1.",
+      "scope_and_credit": "Theorem 1.2 (5) on PDF p. 3 and the decomposition before Lemma 3.4 on p. 14 identify the coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one may be arbitrary because the query starts at R₇ for m = 3.",
+      "clause": "source-sequence-existence",
+      "conclusion": "The universal claim is evaluated on an actual sequence, and all admissible sequences agree at every queried index.",
+      "definitions": "IsSourceSequence fixes the seeds and the successor rule. Every index used by coefficientForm is fixed by recursion.",
+      "dependencies": "Natural recursion and the total finite polynomial operations suffice to construct a source sequence.",
+      "hypotheses": "The finite operations in Lemma 3.4 and the two source seeds determine each successor from the preceding polynomial.",
+      "nonvacuity": "One witness sets indices zero and one to zero, uses the two source seeds and recursively applies the successor rule.",
+      "quantifiers": "The first conjunct asserts existence. The second quantifies over all sequences satisfying the same recurrence.",
+      "scope_and_credit": "The existence conjunct makes explicit the recursive construction in §1.2 and Lemma 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case is m = 3 and the comparison admits either sign for a nonzero real coefficient.",
+      "clause": "universal-nonvanishing",
+      "conclusion": "The target asserts that the evaluation is unequal to zero. The pinned conclusion result is its negation, reached using a₁₀ = 0 at m = 5.",
+      "definitions": "Polynomial evaluation replaces T_j by the same law’s cumulant at order j. The coefficient uses orders 2 through 2m−1.",
+      "dependencies": "The sequence, law, cumulant and coefficient definitions supply the two inputs of MvPolynomial.eval and its real output.",
+      "hypotheses": "The sequence has the paper’s seeds and recurrence, and the law is real, symmetric, has all moments and is moment-determinate.",
+      "nonvacuity": "The source recurrence has a sequence and the class contains SMD laws. The pinned witness is a symmetric three-point law in that class.",
+      "quantifiers": "The universal assertion ranges over every guarded real law and every m ≥ 3. These integers have the same range when represented by natural numbers.",
+      "scope_and_credit": "Remark 3.31 on PDF p. 24 asks about Theorem 2.12 condition (⋆) on p. 8. The fixed refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "043f71c77b9c69c3c889a49de593ef3c1ecada3a8726623fb374d1b06dd3f097",
+  "repository": "lean4human/L4H-20261209-231431-994B-MansanarezPolySwanCumulantCoefficientNonvanishing",
+  "reviewer_operation": "site-review--NpvbVFLbJDY28hf5lDeEKz75sjIP6mMSBr5U0Uyb5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and paper specify symmetry about zero, all moments and determinacy of the real law, the logarithmic characteristic-function cumulants, the source polynomial recurrence with both seeds, and the linear coefficient evaluated universally at every m ≥ 3. The corrected Chinese assumption explicitly states order n, matching the English assumption and Definition 2.3. The clause excerpts and Lean fragments cover these obligations, including a probability law guard and the existence of the source sequence. Probability normalization gives the zeroth-moment equality. Positive-order cumulants and the indices of the evaluated coefficient agree with condition (⋆). The fixed upstream declaration refutes that same universal proposition by one law in the stated class.",
+  "source_digest": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c",
+  "target_id": "proposition"
+}
