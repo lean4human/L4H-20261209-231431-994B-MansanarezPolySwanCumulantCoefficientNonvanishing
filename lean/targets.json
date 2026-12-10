@@ -24,6 +24,30 @@
           "value": "一个实际的对称矩确定分布在 $m=5$ 处发生系数消去，因此全称非零条件失败。"
         }
       },
+      "review": {
+        "boundary_cases": "Probability normalization fixes the zeroth moment. The first queried index is m = 3 and uses a₆ from R₇. Symmetric finite-support and degenerate laws fall within the hypotheses when moment-determinate.",
+        "correspondence": {
+          "conclusion": "For each integer m ≥ 3, evaluate the coefficient of the first power of T_(2m) in R_(2m+1) at the lower-order cumulants of that law and require a nonzero real value.",
+          "correspondence": "Every admissible random variable induces a guarded law and every guarded law is realized by the identity on the real line. The seeds and recurrence yield an actual sequence and determine all relevant indices. Extraction and evaluation encode the coefficient and its cumulant substitution.",
+          "definitions": "Definitions 2.1 and 2.3 specify SMD and characteristic-function cumulants. Section 1.2, Theorem 1.2 (5), Proposition 3.3, Lemma 3.4 (21) and Definitions 3.7–3.8 fix the seeds, linear coefficient, recurrence and its operators.",
+          "hypotheses": "The law is a real probability measure invariant under reflection, with finite absolute moments of every order and uniqueness among real probability laws with the same moments.",
+          "reviewer": "site-review--NpvbVFLbJDY28hf5lDeEKz75sjIP6mMSBr5U0Uyb5Q",
+          "scope": "The question concerns universality of the algebraic hypothesis (⋆). The conditional identification theorem motivates it. The cited TrureTuring declaration refutes the universal assertion by a symmetric three-point law.",
+          "source_statement": "Remark 3.31 on PDF p. 24 asks whether every symmetric, moment-determinate real random variable satisfies Theorem 2.12 condition (⋆) on PDF p. 8."
+        },
+        "dependencies": "The target imports Mathlib for real measures, moments, characteristic functions and derivatives, and multivariate polynomials. The candidate Solution.lean imports the cited TrureTuring module at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "The domain consists of real probability laws, natural moment and cumulant orders, and real polynomials in naturally indexed variables. Integers m ≥ 3 are represented by naturals.",
+        "evidence": {
+          "audit_sha256": "0a6c60f1afb9ece678b8412aff426f344c2070fba5f9f380e02f844c38cc26d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "043f71c77b9c69c3c889a49de593ef3c1ecada3a8726623fb374d1b06dd3f097"
+        },
+        "nonvacuity": "Recursion from R₂ and R₃ supplies a source sequence, whose existence is explicit in the target. The point mass at zero is SMD because a competing probability law with second moment zero concentrates at zero.",
+        "preparer": "site-publication-9868c72fec0c72194b8f8484565caf19c5fcb64c",
+        "reviewer": "site-review--NpvbVFLbJDY28hf5lDeEKz75sjIP6mMSBr5U0Uyb5Q",
+        "source_sha256": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c",
+        "target_digest": "ea7665534929ee515fd9364f4e8938536d48d284578b2bc1293f84081c08fd1b"
+      },
       "source": {
         "authors": [
           "Paul Mansanarez",
@@ -36,7 +60,7 @@
         "revision": "9868c72fec0c72194b8f8484565caf19c5fcb64c",
         "sha256": "ed1fca8ca840437cecfbe6bfe7a25db453d3c5472ce43b77d57af8e3e2abed1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea7665534929ee515fd9364f4e8938536d48d284578b2bc1293f84081c08fd1b"
     }
   }
